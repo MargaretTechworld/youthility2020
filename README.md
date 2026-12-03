@@ -1,70 +1,55 @@
-# Getting Started with Create React App
+# Youthility 2020 Youth Registration Portal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive regional registration portal for collecting youth research information in Sierra Leone. Regional registration is handled by Google Forms and their linked Google Sheets; this app does not create or store a custom database.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+```powershell
+npm install
+npm start
+```
 
-### `npm start`
+Run the portal tests with `npm test -- --watchAll=false` and create a production build with `npm run build`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Configure regional forms
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Replace the five values in `src/regionForms.js` with the corresponding Google Forms `viewform` URLs:
 
-### `npm test`
+- `northern`: `NORTHERN_GOOGLE_FORM_URL`
+- `north-west`: `NORTH_WEST_GOOGLE_FORM_URL`
+- `eastern`: `EASTERN_GOOGLE_FORM_URL`
+- `southern`: `SOUTHERN_GOOGLE_FORM_URL`
+- `western-area`: `WESTERN_AREA_GOOGLE_FORM_URL`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Accepted URLs begin with `https://docs.google.com/forms/` or `https://forms.gle/`. Once replaced, the regional consent dialog enables a button that opens the Google Form in a new tab. Until then, the button clearly reports that the form is not ready.
 
-### `npm run build`
+## Shared Google Form structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create the same question groups in each regional Google Form. Make the region a prefilled value for that form and use conditional district choices. The regional cards identify these district groups:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Northern Region: Bombali, Falaba, Koinadugu, Tonkolili
+- North-West Region: Kambia, Karene, Port Loko
+- Eastern Region: Kailahun, Kenema, Kono
+- Southern Region: Bo, Bonthe, Moyamba, Pujehun
+- Western Area: Western Area Urban, Western Area Rural
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Recommended question groups:
 
-### `npm run eject`
+- Personal information: first name, optional middle name, surname, gender, date of birth, phone, optional alternative phone, email and optional marital status.
+- Location: region, district, chiefdom where applicable, ward where applicable, town or village, and current residence. Adapt chiefdom and ward choices to the district; use the relevant local council wards for Western Area Urban and Rural.
+- Education: highest qualification, current educational status, institution, course or field of study, optional graduation year and professional certification. Qualification choices: No Formal Education, Primary Education, Junior Secondary School, Senior Secondary School, Technical or Vocational Education, Certificate, Diploma, Higher National Diploma, Bachelor's Degree, Master's Degree, Doctorate, Other.
+- Employment: employment status, occupation or job title, optional employer, sector, self-employed status, optional business ownership and whether currently seeking work. Status choices: Employed Full-Time, Employed Part-Time, Self-Employed, Entrepreneur or Business Owner, Unemployed, Student, Apprentice or Trainee, Not Currently Seeking Employment, Other.
+- Skills and interests: technical, professional, digital and vocational skills; languages spoken; interest in training, job opportunities and entrepreneurship. Use checkboxes for multiple selections.
+- Optional research questions: career aspirations, areas of interest, preferred sector, youth challenges, access to training and employment, and entrepreneurship interests.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Connect each form to its designated Google Sheet. Set its submission confirmation to:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+> Thank you for registering with Youthility 2020! Your information has been submitted successfully. We appreciate your contribution to our youth research and information initiative. Your participation helps contribute to a better understanding of young people in Sierra Leone.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Privacy and safeguarding before launch
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The consent gate in the portal is an additional acknowledgment before opening a configured form. Add required consent inside every Google Form as well, and link to the approved Youthility 2020 privacy notice. Replace `PRIVACY_POLICY_URL` in `src/App.js` with the approved notice URL before launch.
 
-## Learn More
+Do not collect unnecessary sensitive information. If participants under 18 are eligible, do not open registration until an appropriate parent or guardian permission and participant assent process has been approved and added to the relevant forms. The portal displays this safeguard reminder but does not implement a minor-verification workflow.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Google Forms and Sheets are the temporary response backend. The regional link configuration is isolated so the destination can later be replaced with a custom API and secure administrative system without redesigning the region-selection page.

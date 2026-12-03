@@ -1,13 +1,39 @@
+:root {
+  --paper: #f8faf7;
+  --ink: #173a39;
+  --ink-soft: #5e7068;
+  --navy: #103638;
+  --green: #237052;
+  --gold: #c99f4d;
+  --display-font: 'DM Serif Display', Georgia, serif;
+  --body-font: 'DM Sans', 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--body-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: white;
+  background: var(--green);
 }
