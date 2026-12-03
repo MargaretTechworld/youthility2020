@@ -1,9 +1,9 @@
 export const REGIONAL_FORMS = {
-  northern: 'NORTHERN_GOOGLE_FORM_URL',
-  'north-west': 'NORTH_WEST_GOOGLE_FORM_URL',
-  eastern: 'EASTERN_GOOGLE_FORM_URL',
-  southern: 'SOUTHERN_GOOGLE_FORM_URL',
-  'western-area': 'WESTERN_AREA_GOOGLE_FORM_URL',
+  northern: 'https://forms.gle/qoeStQBmkDBja1Jg7',
+  'north-west': 'https://forms.gle/4udNS6pAtZ4Qo54s7',
+  eastern: 'https://forms.gle/2UbhoPhNDL4GbxpE8',
+  southern: 'https://forms.gle/jRpAG2Waex8JMRUPA',
+  'western-area': 'https://forms.gle/zNe2pfixMNXHt9o59',
 };
 
 export function isConfiguredFormUrl(value) {

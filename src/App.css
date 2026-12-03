@@ -61,8 +61,7 @@
   text-decoration: none;
 }
 
-.header-nav a:hover,
-.privacy-link:hover {
+.header-nav a:hover {
   color: var(--green);
 }
 
@@ -187,9 +186,30 @@
 
 .hero-image::after {
   position: absolute;
+  z-index: 1;
   inset: 45% 0 0;
   content: '';
   background: linear-gradient(transparent, rgba(10, 34, 37, 0.68));
+}
+
+.hero-slides {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-slide-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
 }
 
 .hero-image img,
@@ -209,9 +229,9 @@
 
 .hero-image figcaption {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   right: 27px;
-  bottom: 30px;
+  bottom: 67px;
   left: 27px;
   display: flex;
   align-items: center;
@@ -219,6 +239,66 @@
   color: white;
   font-size: 14px;
   font-weight: 600;
+}
+
+.hero-carousel-controls {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: 17px;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hero-slide-indicators,
+.hero-carousel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-slide-indicator {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.hero-slide-indicator.is-active {
+  width: 20px;
+  background: white;
+}
+
+.hero-carousel-actions button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  color: white;
+  background: rgba(10, 34, 37, 0.24);
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.hero-carousel-actions button:hover {
+  color: var(--navy);
+  background: white;
+}
+
+.hero-slide-indicator:focus-visible,
+.hero-carousel-actions button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 
 .hero-footer {
@@ -419,14 +499,6 @@
   text-align: right;
 }
 
-.founder-role {
-  margin: 0 0 7px !important;
-  color: #527362 !important;
-  font-size: 12px !important;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
 .regions-section {
   padding-top: 84px;
   padding-bottom: 90px;
@@ -537,10 +609,27 @@
 
 .region-card h3 {
   margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
   color: var(--ink);
   font-family: var(--display-font);
   font-size: 26px;
   font-weight: 400;
+}
+
+.region-country {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--green);
+  background: #edf3ee;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .region-description {
@@ -739,81 +828,56 @@
   margin-top: 12px;
 }
 
-.contact-demo-note {
+.participation-note {
   color: #8a692f !important;
   font-size: 13px !important;
   font-weight: 600;
 }
 
-.contact-form {
+.participation-panel {
   padding: 24px;
   border: 1px solid #dfe7df;
   border-radius: 5px;
   background: white;
   box-shadow: 0 8px 22px rgba(28, 52, 45, 0.045);
-  transition: box-shadow 220ms ease, border-color 220ms ease;
 }
 
-.contact-form:focus-within {
-  border-color: #aac6b2;
-  box-shadow: 0 14px 32px rgba(28, 52, 45, 0.09);
-}
-
-.contact-fields {
+.participation-steps {
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 17px 16px;
+  gap: 21px;
+  list-style: none;
 }
 
-.contact-fields label {
+.participation-steps li {
   display: grid;
-  gap: 7px;
+  grid-template-columns: 33px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.participation-steps li > span {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green);
+  background: #edf3ee;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.participation-steps h3 {
+  margin: 1px 0 5px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
 
-.contact-fields input,
-.contact-fields select,
-.contact-fields textarea {
-  width: 100%;
-  min-height: 46px;
-  padding: 11px 12px;
-  border: 1px solid #cbd9d0;
-  border-radius: 3px;
-  color: var(--ink);
-  background: #fbfcfa;
-  font-family: var(--body-font);
-  font-size: 15px;
-  font-weight: 400;
-}
-
-.contact-fields textarea {
-  min-height: 132px;
-  resize: vertical;
-}
-
-.contact-fields input::placeholder,
-.contact-fields textarea::placeholder {
-  color: #829087;
-}
-
-.contact-subject,
-.contact-message {
-  grid-column: 1 / -1;
-}
-
-.contact-submit {
-  min-width: 180px;
-  margin-top: 18px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.contact-feedback {
-  min-height: 23px;
-  margin: 12px 0 0;
-  color: var(--green);
+.participation-steps p {
+  margin: 0;
+  color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -839,15 +903,6 @@
   color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.75;
-}
-
-.privacy-link {
-  display: inline-flex;
-  gap: 8px;
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
 }
 
 .privacy-launch-note {
@@ -1247,6 +1302,28 @@ input:focus-visible {
     min-height: 280px;
   }
 
+  .hero-image figcaption {
+    right: 18px;
+    bottom: 60px;
+    left: 18px;
+    font-size: 12px;
+  }
+
+  .hero-carousel-controls {
+    right: 18px;
+    bottom: 12px;
+    left: 18px;
+  }
+
+  .hero-carousel-actions {
+    gap: 6px;
+  }
+
+  .hero-carousel-actions button {
+    width: 31px;
+    height: 31px;
+  }
+
   .hero-footer {
     position: static;
     padding: 14px 18px;
@@ -1332,30 +1409,12 @@ input:focus-visible {
     gap: 19px;
   }
 
-  .contact-form {
+  .participation-panel {
     padding: 18px;
-  }
-
-  .contact-fields {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .contact-subject,
-  .contact-message {
-    grid-column: auto;
   }
 
   .contact-intro h2 {
     font-size: 29px;
-  }
-
-  .contact-list {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-list > div:last-child {
-    grid-column: auto;
   }
 
   .privacy-copy h2 {
