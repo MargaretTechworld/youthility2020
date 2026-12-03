@@ -80,8 +80,8 @@ test.each([
   expect(screen.getByText(/the survey is intended to collect information from agricultural graduates/i)).toBeInTheDocument();
 
   fireEvent.click(within(dialog).getByRole('checkbox'));
-  const formLink = within(dialog).getByRole('link', { name: /open regional google form/i });
+  const formLink = within(dialog).getByRole('link', { name: /open regional google form opens in a new tab/i });
   expect(formLink).toHaveAttribute('href', formUrl);
   expect(formLink).toHaveAttribute('target', '_blank');
-  expect(formLink).toHaveAttribute('rel', 'noreferrer');
+  expect(formLink).toHaveAttribute('rel', 'noopener noreferrer');
 });

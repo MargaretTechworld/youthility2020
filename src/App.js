@@ -64,8 +64,8 @@ function RegistrationDialog({ region, onClose }) {
         </label>
         <div className="dialog-action">
           {formReady ? (
-            <a className={`button button-primary ${!consented ? 'is-disabled' : ''}`} href={consented ? formUrl : undefined} target="_blank" rel="noreferrer" aria-disabled={!consented}>
-              Open regional Google Form <span aria-hidden="true">↗</span>
+            <a className={`button button-primary ${!consented ? 'is-disabled' : ''}`} href={consented ? formUrl : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!consented}>
+              Open regional Google Form <span className="external-tab-note">Opens in a new tab <span aria-hidden="true">↗</span></span>
             </a>
           ) : <button className="button button-primary" type="button" disabled>Google Form link coming soon</button>}
         </div>
