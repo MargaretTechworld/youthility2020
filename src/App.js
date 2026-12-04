@@ -126,7 +126,7 @@ function App() {
         <section className="hero-section" aria-labelledby="page-title">
           <div className="hero-copy">
             <p className="eyebrow"><span /> SIERRA LEONE · AGRICULTURE GRADUATE RESEARCH</p>
-            <h1 id="page-title">Youthility 2020 <span>Agricultural Graduate Survey</span></h1>
+            <h1 id="page-title">Why are our <span>Youth Agriculturist not in farming or related Enterprise ?</span></h1>
             <p className="hero-intro">We are gathering information from agricultural graduates in Sierra Leone. Responses can help show the employment status of participating graduates by region and build a wider national picture.</p>
             <p className="hero-instruction">Choose the region where you currently live. Responses will support research and may inform possible opportunities or support, but do not guarantee a job or assistance.</p>
             <a className="button button-light" href="#regions">Choose your region <span aria-hidden="true">↓</span></a>
